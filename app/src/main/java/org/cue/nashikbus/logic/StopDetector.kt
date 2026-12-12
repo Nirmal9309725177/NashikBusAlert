@@ -101,16 +101,17 @@ class StopDetector(
         val chosen = best ?: passed ?: return null
         if (lastAlertAt >= 0 && nowMs - lastAlertAt < minGapMs) return null
 
-        if (chosen is Alert) {
-            val level = if (chosen.stage == Stage.ARRIVING) 2 else 1
-            markAnnounced(stops, chosen.stop, level, nowMs)
+        val alert = chosen as? Alert
+        if (alert != null) {
+            val level = if (alert.stage == Stage.ARRIVING) 2 else 1
+            markAnnounced(stops, alert.stop, level, nowMs)
             lastAlertAt = nowMs
-            return chosen
+            return alert
         }
         // PASSED: mark it announced so it never fires again, then announce it.
-        markAnnounced(stops, chosen.stop, 2, nowMs)
+        markAnnounced(stops, (chosen as Alert).stop, 2, nowMs)
         lastAlertAt = nowMs
-        return chosen
+        return chosen as Alert
     }
 
     /**
