@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nashik Bus Alert</string>
+    <string name="status_idle">Alerts are off.</string>
+    <string name="status_running">Alerts are on. Each bus stop is announced 300 to 150 metres before you reach it.</string>
+    <string name="btn_start">Start bus stop alerts</string>
+    <string name="btn_stop">Stop bus stop alerts</string>
+    <string name="btn_where">Where am I?</string>
+    <string name="btn_nearest">Nearest bus stop</string>
+    <string name="btn_sync">Update bus stop list from internet</string>
+    <string name="btn_language">Speech language: %1$s. Tap to change.</string>
+    <string name="chk_locality">Announce area and road name while travelling</string>
+    <string name="chk_verified">Only stops with operator or route data</string>
+    <string name="stops_info">%1$d bus stops saved on this phone, %2$d of them Citilinc. Last updated: %3$s.</string>
+    <string name="stops_none">No bus stops saved yet. Connect to the internet and choose Update bus stop list.</string>
+    <string name="never">never</string>
+    <string name="sync_progress">Downloading Nashik bus stops: part %1$d of %2$d.</string>
+    <string name="sync_ok">Bus stop list updated. %1$d stops saved.</string>
+    <string name="sync_partial">List partly updated. %1$d stops saved. It will retry automatically.</string>
+    <string name="sync_failed">Could not download bus stops. Saved stops stay available offline.</string>
+    <string name="sync_waiting">No internet. The update will start automatically when you are online.</string>
+    <string name="sync_started">Update started.</string>
+    <string name="finding_location">Finding your location.</string>
+    <string name="perm_title">Location permission needed</string>
+    <string name="perm_precise">Please allow precise location for Nashik Bus Alert in the app settings.</string>
+    <string name="perm_settings">Open settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="loc_off_title">Location is off</string>
+    <string name="loc_off_message">Turn on location so bus stops can be detected.</string>
+    <string name="bg_title">Keep alerts working with the screen off</string>
+    <string name="bg_message">On the next screen choose Allow all the time, so announcements continue when the phone is locked.</string>
+    <string name="bg_continue">Continue</string>
+    <string name="bg_skip">Not now</string>
+    <string name="cd_toggle">Turn bus stop alerts on or off</string>
+    <string name="cd_where">Speak your street and the nearest bus stop</string>
+    <string name="cd_nearest">Speak the nearest bus stop</string>
+    <string name="cd_sync">Download the latest bus stop list from the internet</string>
+    <string name="cd_language">Change the language announcements are spoken in</string>
+    <string name="notif_listening">Listening for bus stops</string>
+    <string name="notif_channel">Bus stop alerts</string>
+    <string name="notif_channel_description">Shown while bus stop announcements are running</string>
+    <string name="notif_stop">Stop</string>
+</resources>
+

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">नाशिक बस अलर्ट</string>
+    <string name="status_idle">सूचना बंद आहेत.</string>
+    <string name="status_running">सूचना सुरू आहेत. प्रत्येक बस थांबा पोहोचण्याच्या ३०० ते १५० मीटर आधी सांगितला जातो.</string>
+    <string name="btn_start">बस थांबा सूचना सुरू करा</string>
+    <string name="btn_stop">बस थांबा सूचना बंद करा</string>
+    <string name="btn_where">मी कुठे आहे?</string>
+    <string name="btn_nearest">सर्वात जवळचा बस थांबा</string>
+    <string name="btn_sync">इंटरनेटवरून बस थांब्यांची यादी अपडेट करा</string>
+    <string name="btn_language">बोलण्याची भाषा: %1$s. बदलण्यासाठी टॅप करा.</string>
+    <string name="chk_locality">प्रवासात परिसर व रस्त्याचे नाव सांगा</string>
+    <string name="chk_verified">फक्त ऑपरेटर किंवा मार्ग माहिती असलेले थांबे</string>
+    <string name="stops_info">या फोनमध्ये %1$d बस थांबे सेव्ह आहेत, त्यापैकी %2$d सिटीलिंक. शेवटचे अपडेट: %3$s.</string>
+    <string name="stops_none">अजून बस थांबे सेव्ह नाहीत. इंटरनेट जोडा आणि बस थांब्यांची यादी अपडेट करा.</string>
+    <string name="never">कधीच नाही</string>
+    <string name="sync_progress">नाशिक बस थांबे डाउनलोड होत आहेत: भाग %1$d पैकी %2$d.</string>
+    <string name="sync_ok">यादी अपडेट झाली. %1$d थांबे सेव्ह झाले.</string>
+    <string name="sync_partial">यादी अंशतः अपडेट झाली. %1$d थांबे सेव्ह झाले. आपोआप पुन्हा प्रयत्न होईल.</string>
+    <string name="sync_failed">बस थांबे डाउनलोड करता आले नाहीत. सेव्ह केलेले थांबे ऑफलाइन उपलब्ध आहेत.</string>
+    <string name="sync_waiting">इंटरनेट नाही. ऑनलाइन झाल्यावर अपडेट आपोआप सुरू होईल.</string>
+    <string name="sync_started">अपडेट सुरू झाले.</string>
+    <string name="finding_location">तुमचे लोकेशन शोधत आहे.</string>
+    <string name="perm_title">लोकेशन परवानगी आवश्यक</string>
+    <string name="perm_precise">कृपया अॅप सेटिंग्जमध्ये नाशिक बस अलर्टला अचूक लोकेशनची परवानगी द्या.</string>
+    <string name="perm_settings">सेटिंग्ज उघडा</string>
+    <string name="cancel">रद्द करा</string>
+    <string name="loc_off_title">लोकेशन बंद आहे</string>
+    <string name="loc_off_message">बस थांबे ओळखण्यासाठी लोकेशन सुरू करा.</string>
+    <string name="bg_title">स्क्रीन बंद असतानाही सूचना चालू ठेवा</string>
+    <string name="bg_message">पुढच्या स्क्रीनवर "नेहमी परवानगी द्या" निवडा, म्हणजे फोन लॉक असतानाही सूचना मिळतील.</string>
+    <string name="bg_continue">पुढे जा</string>
+    <string name="bg_skip">आत्ता नको</string>
+    <string name="cd_toggle">बस थांबा सूचना सुरू किंवा बंद करा</string>
+    <string name="cd_where">तुमचा रस्ता आणि सर्वात जवळचा बस थांबा सांगा</string>
+    <string name="cd_nearest">सर्वात जवळचा बस थांबा सांगा</string>
+    <string name="cd_sync">इंटरनेटवरून नवीनतम बस थांब्यांची यादी डाउनलोड करा</string>
+    <string name="cd_language">सूचना कोणत्या भाषेत बोलाविल्या जातील ते बदला</string>
+    <string name="notif_listening">बस थांब्यांची प्रतीक्षा</string>
+    <string name="notif_channel">बस थांबा सूचना</string>
+    <string name="notif_channel_description">बस थांबा सूचना चालू असताना दिसते</string>
+    <string name="notif_stop">थांबवा</string>
+</resources>
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="accent">#FFD400</color>
+    <color name="accent_pressed">#FFB300</color>
+    <color name="pressed_dark">#333333</color>
+    <color name="muted">#D0D0D0</color>
+    <color name="icon_background">#0B3D91</color>
+</resources>
+

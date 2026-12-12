@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">नाशिक बस अलर्ट</string>
+    <string name="status_idle">अलर्ट बंद हैं।</string>
+    <string name="status_running">अलर्ट चालू हैं। हर बस स्टॉप पहुँचने से 300 से 150 मीटर पहले बताया जाता है।</string>
+    <string name="btn_start">बस स्टॉप अलर्ट शुरू करें</string>
+    <string name="btn_stop">बस स्टॉप अलर्ट बंद करें</string>
+    <string name="btn_where">मैं कहाँ हूँ?</string>
+    <string name="btn_nearest">सबसे नज़दीकी बस स्टॉप</string>
+    <string name="btn_sync">इंटरनेट से बस स्टॉप सूची अपडेट करें</string>
+    <string name="btn_language">बोलने की भाषा: %1$s. बदलने के लिए टैप करें।</string>
+    <string name="chk_locality">यात्रा में इलाके और सड़क का नाम बताएँ</string>
+    <string name="chk_verified">केवल ऑपरेटर या रूट जानकारी वाले स्टॉप</string>
+    <string name="stops_info">इस फ़ोन में %1$d बस स्टॉप सेव हैं, जिनमें %2$d सिटीलिंक के हैं। आखिरी अपडेट: %3$s।</string>
+    <string name="stops_none">अभी कोई बस स्टॉप सेव नहीं है। इंटरनेट जोड़ें और बस स्टॉप सूची अपडेट करें।</string>
+    <string name="never">कभी नहीं</string>
+    <string name="sync_progress">नाशिक बस स्टॉप डाउनलोड हो रहे हैं: भाग %1$d में से %2$d।</string>
+    <string name="sync_ok">सूची अपडेट हो गई। %1$d स्टॉप सेव हुए।</string>
+    <string name="sync_partial">सूची आंशिक रूप से अपडेट हुई। %1$d स्टॉप सेव हुए। अपने आप फिर कोशिश होगी।</string>
+    <string name="sync_failed">बस स्टॉप डाउनलोड नहीं हो सके। सेव किए स्टॉप ऑफ़लाइन उपलब्ध हैं।</string>
+    <string name="sync_waiting">इंटरनेट नहीं है। ऑनलाइन होते ही अपडेट अपने आप शुरू होगा।</string>
+    <string name="sync_started">अपडेट शुरू हुआ।</string>
+    <string name="finding_location">आपकी लोकेशन खोज रहा हूँ।</string>
+    <string name="perm_title">लोकेशन की अनुमति ज़रूरी है</string>
+    <string name="perm_precise">कृपया ऐप सेटिंग में नाशिक बस अलर्ट को सटीक लोकेशन की अनुमति दें।</string>
+    <string name="perm_settings">सेटिंग खोलें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="loc_off_title">लोकेशन बंद है</string>
+    <string name="loc_off_message">बस स्टॉप पहचानने के लिए लोकेशन चालू करें।</string>
+    <string name="bg_title">स्क्रीन बंद होने पर भी अलर्ट चालू रखें</string>
+    <string name="bg_message">अगली स्क्रीन पर "हमेशा अनुमति दें" चुनें, ताकि फ़ोन लॉक होने पर भी अलर्ट मिलें।</string>
+    <string name="bg_continue">आगे बढ़ें</string>
+    <string name="bg_skip">अभी नहीं</string>
+    <string name="cd_toggle">बस स्टॉप अलर्ट चालू या बंद करें</string>
+    <string name="cd_where">अपनी सड़क और सबसे नज़दीकी बस स्टॉप बताएँ</string>
+    <string name="cd_nearest">सबसे नज़दीकी बस स्टॉप बताएँ</string>
+    <string name="cd_sync">इंटरनेट से नवीनतम बस स्टॉप सूची डाउनलोड करें</string>
+    <string name="cd_language">बदलें कि अलर्ट किस भाषा में बोले जाएँ</string>
+    <string name="notif_listening">बस स्टॉप का इंतज़ार</string>
+    <string name="notif_channel">बस स्टॉप अलर्ट</string>
+    <string name="notif_channel_description">बस स्टॉप अलर्ट चालू रहने पर दिखता है</string>
+    <string name="notif_stop">रोकें</string>
+</resources>
+
