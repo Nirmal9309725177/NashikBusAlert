@@ -15,7 +15,7 @@ jobs:
       - name: Restore Gradle wrapper jar
         run: |
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
-            echo "Wrapper jar not in the repo; fetching it from the Gradle release."
+            echo "Wrapper jar not in repo; fetching it from the Gradle release."
             curl -fsSL -o gradle/wrapper/gradle-wrapper.jar \
               https://github.com/gradle/gradle/raw/v8.11.1/gradle/wrapper/gradle-wrapper.jar
           fi
@@ -38,3 +38,13 @@ jobs:
           name: NashikBusAlert-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK as public release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-latest
+          name: "NashikBusAlert debug build (latest)"
+          body: "Latest debug build of NashikBusAlert 2.0. Download the APK below and install it on your phone (allow installs from this source)."
+          files: app/build/outputs/apk/debug/app-debug.apk
+          prerelease: true
+          make_latest: false
