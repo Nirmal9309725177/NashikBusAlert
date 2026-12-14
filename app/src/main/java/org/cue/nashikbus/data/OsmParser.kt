@@ -102,7 +102,7 @@ object OsmParser {
     private fun fallbackName(tags: JSONObject, lat: Double, lon: Double): String {
         val place = listOf("addr:street", "addr:place", "suburb", "neighbourhood", "village", "hamlet")
             .map { tags.optString(it).trim() }
-            .firstOrNull { it.isNotBlank() }
+            .firstOrNull { it.isNotBlank() } ?: ""
         val coords = String.format(Locale.US, "%.3f, %.3f", lat, lon)
         return if (place.isNotBlank()) "Nashik Bus Stop ($place, $coords)"
         else "Nashik Bus Stop ($coords)"
@@ -186,7 +186,7 @@ object OsmParser {
             s.copy(
                 agency = if (useRel) relAgency else s.agency,
                 operatorName = if (s.operatorName.isBlank()) operators[s.id].orElseEmpty() else s.operatorName,
-                routes = routes[s.id]?.filter { it.isNotBlank() }?.take(10).orElseEmpty(),
+                routes = routes[s.id]?.filter { it.isNotBlank() }?.take(10) ?: emptyList(),
                 verified = s.verified || inRelation
             )
         }
