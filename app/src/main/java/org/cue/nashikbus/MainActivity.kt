@@ -37,7 +37,7 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.cue.nashikbus.data.Agency
-import org.cue.nashikbus.data.GeocodeClient
+import org.cue.nashikbus.data.GeoDecodeClient
 import org.cue.nashikbus.data.Prefs
 import org.cue.nashikbus.data.StopStore
 import org.cue.nashikbus.data.SyncProgress
@@ -52,7 +52,7 @@ import org.cue.nashikbus.service.TrackingState
 import java.text.DateFormat
 import java.util.Date
 
-/** The only screen: big, labelled buttons that work with TalkBack, plus spoken feedback. */
+/** The only screen: big, labeled buttons that work with TalkBack, plus spoken feedback. */
 class MainActivity : ComponentActivity() {
 
     private lateinit var prefs: Prefs
@@ -124,6 +124,8 @@ class MainActivity : ComponentActivity() {
         // Keep the offline list fresh: daily check whenever the phone is online.
         SyncWorker.schedulePeriodic(this)
         lifecycleScope.launch {
+            // First launch: load the bundled offline baseline into the store.
+            withContext(Dispatchers.IO) { StopStore.ensureBundled(applicationContext) }
             val empty = withContext(Dispatchers.IO) { StopStore.load(applicationContext).stops.isEmpty() }
             if (empty) {
                 SyncWorker.syncNow(this@MainActivity, force = false)
@@ -147,11 +149,11 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    // ---------------------------------------------------------------- rendering
+    // ---- rendering
 
     private fun renderStatus() {
         val running = TrackingState.running.value
-        toggleButton.setText(if (running) R.string.btn_stop else R.string.btn_start)
+        toggleButton.text = if (running) R.string.btn_stop else R.string.btn_start
         val announcement = TrackingState.lastAnnouncement.value
         statusText.text = when {
             !running -> getString(R.string.status_idle)
@@ -186,12 +188,19 @@ class MainActivity : ComponentActivity() {
 
     private fun onSyncProgress(p: SyncProgress) {
         if (p.running) {
-            syncLine = getString(R.string.sync_progress, p.done, p.total)
+            syncLine = if (p.total <= 1) {
+                getString(R.string.sync_progress_single)
+            } else {
+                getString(R.string.sync_progress, p.done, p.total)
+            }
         } else {
             syncLine = when (p.result) {
                 SyncResult.OK -> getString(R.string.sync_ok, p.count)
                 SyncResult.PARTIAL -> getString(R.string.sync_partial, p.count)
-                SyncResult.FAILED -> getString(R.string.sync_failed)
+                // Exact diagnostic when the fetch failed, instead of a silent restart.
+                SyncResult.FAILED -> if (p.error.isNotBlank())
+                    getString(R.string.sync_failed_detail, p.error)
+                else getString(R.string.sync_failed)
                 SyncResult.NONE -> syncLine
             }
             if (userRequestedSync && p.result != SyncResult.NONE && p.result != lastSyncResult) {
@@ -204,7 +213,7 @@ class MainActivity : ComponentActivity() {
         refreshStopsInfo()
     }
 
-    // ---------------------------------------------------------------- button actions
+    // ---- button actions
 
     private fun onToggle() {
         if (TrackingState.running.value) {
@@ -254,7 +263,7 @@ class MainActivity : ComponentActivity() {
             }
             val address = if (includeAddress) {
                 withContext(Dispatchers.IO) {
-                    GeocodeClient.reverse(location.latitude, location.longitude, prefs.language.tag)
+                    GeoDecodeClient.reverse(location.latitude, location.longitude, prefs.language.tag)
                 }
             } else null
             statusText.text = speaker.speak { lang ->
@@ -278,7 +287,7 @@ class MainActivity : ComponentActivity() {
         return runCatching { fused.lastLocation.await() }.getOrNull()
     }
 
-    // ---------------------------------------------------------------- permissions
+    // ---- permissions
 
     private fun hasFineLocation() =
         ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -343,7 +352,10 @@ class MainActivity : ComponentActivity() {
             .setMessage(R.string.perm_precise)
             .setPositiveButton(R.string.perm_settings) { _, _ ->
                 startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", packageName, null)
+                    )
                 )
             }
             .setNegativeButton(R.string.cancel, null)
@@ -362,4 +374,3 @@ class MainActivity : ComponentActivity() {
             .show()
     }
 }
-
