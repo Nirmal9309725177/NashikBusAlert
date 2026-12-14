@@ -15,9 +15,11 @@
     <string name="stops_none">No bus stops saved yet. Connect to the internet and choose Update bus stop list.</string>
     <string name="never">never</string>
     <string name="sync_progress">Downloading Nashik bus stops: part %1$d of %2$d.</string>
-    <string name="sync_ok">Bus stop list updated. %1$d stops saved.</string>
-    <string name="sync_partial">List partly updated. %1$d stops saved. It will retry automatically.</string>
-    <string name="sync_failed">Could not download bus stops. Saved stops stay available offline.</string>
+    <string name="sync_progress_single">Downloading Nashik bus stops from the internet.</string>
+    <string name="sync_ok">Bus stop list updated. Saved %1$d Nashik bus stops.</string>
+    <string name="sync_partial">List partially updated. %1$d stops saved. Remaining tiles will refresh at the next daily check.</string>
+    <string name="sync_failed">Could not download bus stops. Saved stops stay available offline. Try again later.</string>
+    <string name="sync_failed_detail">Update failed: %1$s. Saved stops stay available offline. Try again later.</string>
     <string name="sync_waiting">No internet. The update will start automatically when you are online.</string>
     <string name="sync_started">Update started.</string>
     <string name="finding_location">Finding your location.</string>
@@ -41,4 +43,3 @@
     <string name="notif_channel_description">Shown while bus stop announcements are running</string>
     <string name="notif_stop">Stop</string>
 </resources>
-
