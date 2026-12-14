@@ -13,7 +13,14 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import java.util.concurrent.TimeUnit
 
-/** Background refresh of the Nashik bus stop list; runs only when the phone has internet. */
+/**
+ * Background refresh of the Nashik bus stop list; runs only when the phone
+ * has internet.
+ *
+ * A failed or empty sync never re-queues itself: the previous run reported
+ * the exact error, the saved stops stay untouched, and the next daily check
+ * tries again. There is no restart loop.
+ */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
@@ -23,16 +30,14 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             System.currentTimeMillis() - current.updatedAt < MAX_AGE_MS
         if (fresh && !force) return Result.success()
         return try {
-            val snapshot = StopSync.run(applicationContext)
-            when {
-                snapshot == null -> Result.success()          // another sync is already running
-                snapshot.complete -> Result.success()
-                else -> Result.retry()                        // some tiles failed; try again later
-            }
+            StopSync.run(applicationContext)
+            // Never Result.retry(): a failed run must not restart the download
+            // from part 1. The daily check (or the Update button) tries again.
+            Result.success()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            Result.retry()
+            Result.success()
         }
     }
 
@@ -64,4 +69,3 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         }
     }
 }
-
