@@ -45,8 +45,9 @@ jobs:
         run: |
           mkdir -p public
           cp app/build/outputs/apk/debug/app-debug.apk public/app-debug.apk
-          ls -l public/app-debug.apk
-          cat > public/index.html <<'HTML'
+          SIZE=$(du -h public/app-debug.apk | cut -f1)
+          echo "APK size: $SIZE"
+          cat > public/index.html <<HTML
           <!doctype html>
           <html lang="en">
           <head>
@@ -55,30 +56,42 @@ jobs:
           <title>NashikBusAlert - install</title>
           <style>
             body { font-family: system-ui, sans-serif; margin: 0; padding: 28px 22px; background: #f6f7f9; color: #16202b; }
-            h1 { font-size: 26px; margin: 0 0 6px; }
-            p { font-size: 16px; line-height: 1.5; color: #46525f; margin: 0 0 18px; }
-            .btn { display: block; text-align: center; padding: 18px 16px; border-radius: 14px;
-                   background: #1a73e8; color: #fff; font-size: 19px; font-weight: 600;
-                   text-decoration: none; margin: 22px 0 10px; }
+            h1 { font-size: 26px; margin: 0 0 4px; }
+            .sub { font-size: 15px; color: #6b7885; margin: 0 0 22px; }
+            .btn { display: block; text-align: center; padding: 20px 16px; border-radius: 14px;
+                   background: #1a73e8; color: #fff; font-size: 20px; font-weight: 700;
+                   text-decoration: none; margin: 0 0 12px; }
             .btn:active { background: #1558b0; }
-            .file { font-size: 14px; color: #6b7885; text-align: center; }
-            .hint { background: #fff; border-radius: 12px; padding: 16px; font-size: 15px; margin-top: 22px; }
-            ol { margin: 8px 0 0; padding-left: 20px; }
-            li { margin-bottom: 8px; }
+            .file { font-size: 14px; color: #6b7885; text-align: center; margin-bottom: 26px; }
+            .card { background: #fff; border-radius: 12px; padding: 18px; font-size: 15px; line-height: 1.55; }
+            .card h2 { font-size: 16px; margin: 0 0 10px; }
+            ol { margin: 0; padding-left: 22px; }
+            li { margin-bottom: 10px; }
+            .url { display: block; margin-top: 6px; font-size: 13px; color: #1a73e8;
+                   word-break: break-all; background: #eef3fd; padding: 10px; border-radius: 8px; }
           </style>
           </head>
           <body>
             <h1>NashikBusAlert</h1>
-            <p>The latest working build.</p>
-            <a class="btn" href="app-debug.apk" download>Download and install</a>
-            <div class="file">app-debug.apk &middot; 3.5 MB</div>
-            <div class="hint">
-              <strong>After you tap the button:</strong>
+            <p class="sub">The latest working build, with the bus stop download fixed.</p>
+
+            <a class="btn" href="app-debug.apk">Download the app</a>
+            <div class="file">app-debug.apk &middot; $SIZE</div>
+
+            <div class="card">
+              <h2>After you tap Download</h2>
               <ol>
-                <li>Pull down your notifications and tap the finished download.</li>
-                <li>If Android asks, allow installs from this browser.</li>
-                <li>Tap Install, then open the app and tap Update bus stop list.</li>
+                <li>Pull down your notifications from the top of the screen and tap the finished download.</li>
+                <li>If Android says it is blocked, tap Settings on that message and allow installs from Chrome.</li>
+                <li>Tap Install, then Open.</li>
+                <li>In the app, tap <strong>Update bus stop list</strong> and let it finish.</li>
               </ol>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <h2>If the button does nothing</h2>
+              Long-press the button and choose <strong>Download link</strong>, or open this address in Chrome:
+              <span class="url">nirmal9309725177.github.io/NashikBusAlert/app-debug.apk</span>
             </div>
           </body>
           </html>
