@@ -15,7 +15,13 @@ internal const val USER_AGENT = "NashikBusAlert/2.0 (Android; contact: your-emai
 
 /** OpenStreetMap Overpass API client with fail-over between public mirrors. */
 object OverpassClient {
+    // Order matters: the three mirrors used by 2.0 (overpass-api.de, overpass.kumi.systems
+    // and overpass.private.coffee) returned 406, a broken database socket and HTTP 500
+    // respectively when checked on 2026-12-15, so every sync failed even though the
+    // query itself was correct. maps.mail.ru is verified to answer the Nashik query
+    // with real stops.
     private val endpoints = listOf(
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
         "https://overpass-api.de/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter",
         "https://overpass.private.coffee/api/interpreter"
@@ -50,6 +56,13 @@ object OverpassClient {
                 // Overpass answers 200 with a "remark" when a query ran out of time or memory.
                 if (json.optString("remark").contains("error", ignoreCase = true)) {
                     lastError = IOException(json.optString("remark"))
+                    continue
+                }
+                // A mirror that answers 200 with no elements may simply be missing
+                // this part of the world, so try the next one before believing it.
+                // Only the last mirror's empty answer is accepted as a real zero.
+                if (elements.length() == 0 && endpoint != endpoints.last()) {
+                    lastError = IOException("No data from mirror")
                     continue
                 }
                 return elements
@@ -101,4 +114,3 @@ object GeocodeClient {
         }
     }
 }
-
