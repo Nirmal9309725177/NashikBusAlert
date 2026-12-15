@@ -1,1 +1,82 @@
-PLACEHOLDER_WF
+name: Build debug APK
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Build the master bus stop dataset from OpenStreetMap
+        # A bad mirror day must not stop the APK from being built and published;
+        # the step still turns red so the shortfall is visible on the run page.
+        continue-on-error: true
+        run: |
+          python3 --version
+          python3 tools/build_stops.py
+          echo "----- dataset report -----"
+          cat app/src/main/assets/stops_meta.json || true
+          echo "----- asset -----"
+          ls -l app/src/main/assets/nashik_bus_stops.json
+
+      - name: Save the refreshed dataset back to the repository
+        run: |
+          git config user.name "NashikBusAlert dataset bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/src/main/assets/nashik_bus_stops.json app/src/main/assets/stops_meta.json
+          if git diff --cached --quiet; then
+            echo "Dataset unchanged; nothing to commit."
+          else
+            COUNT=$(python3 -c "import json;print(len(json.load(open('app/src/main/assets/nashik_bus_stops.json'))['stops']))")
+            git commit -m "chore(stops): refresh OSM bus stop dataset ($COUNT stops) [skip ci]"
+            git push
+          fi
+
+      - name: Restore Gradle wrapper jar
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "Wrapper jar not in repo; fetching it from the Gradle release."
+            curl -fsSL -o gradle/wrapper/gradle-wrapper.jar \
+              https://github.com/gradle/gradle/raw/v8.11.1/gradle/wrapper/gradle-wrapper.jar
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NashikBusAlert-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish APK as public release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-latest
+          name: "NashikBusAlert debug build (latest)"
+          body: "Latest debug build of NashikBusAlert 3.0 with the full Nashik Metropolitan stop list bundled offline. Download the APK and install it on your phone (allow installs from this source)."
+          files: app/build/outputs/apk/debug/app-debug.apk
+          prerelease: true
+          make_latest: false
