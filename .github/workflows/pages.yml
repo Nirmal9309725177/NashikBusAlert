@@ -1,0 +1,101 @@
+name: Publish install page
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Restore Gradle wrapper jar
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "Wrapper jar not in repo; fetching it from the Gradle release."
+            curl -fsSL -o gradle/wrapper/gradle-wrapper.jar \
+              https://github.com/gradle/gradle/raw/v8.11.1/gradle/wrapper/gradle-wrapper.jar
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Build the install page
+        run: |
+          mkdir -p public
+          cp app/build/outputs/apk/debug/app-debug.apk public/app-debug.apk
+          ls -l public/app-debug.apk
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>NashikBusAlert - install</title>
+          <style>
+            body { font-family: system-ui, sans-serif; margin: 0; padding: 28px 22px; background: #f6f7f9; color: #16202b; }
+            h1 { font-size: 26px; margin: 0 0 6px; }
+            p { font-size: 16px; line-height: 1.5; color: #46525f; margin: 0 0 18px; }
+            .btn { display: block; text-align: center; padding: 18px 16px; border-radius: 14px;
+                   background: #1a73e8; color: #fff; font-size: 19px; font-weight: 600;
+                   text-decoration: none; margin: 22px 0 10px; }
+            .btn:active { background: #1558b0; }
+            .file { font-size: 14px; color: #6b7885; text-align: center; }
+            .hint { background: #fff; border-radius: 12px; padding: 16px; font-size: 15px; margin-top: 22px; }
+            ol { margin: 8px 0 0; padding-left: 20px; }
+            li { margin-bottom: 8px; }
+          </style>
+          </head>
+          <body>
+            <h1>NashikBusAlert</h1>
+            <p>The latest working build.</p>
+            <a class="btn" href="app-debug.apk" download>Download and install</a>
+            <div class="file">app-debug.apk &middot; 3.5 MB</div>
+            <div class="hint">
+              <strong>After you tap the button:</strong>
+              <ol>
+                <li>Pull down your notifications and tap the finished download.</li>
+                <li>If Android asks, allow installs from this browser.</li>
+                <li>Tap Install, then open the app and tap Update bus stop list.</li>
+              </ol>
+            </div>
+          </body>
+          </html>
+          HTML
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
