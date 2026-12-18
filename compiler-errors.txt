@@ -1,0 +1,116 @@
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:18:17 Unresolved reference 'appcompat'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:40:29 Unresolved reference 'AppCompatActivity'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:71:5 'onCreate' overrides nothing.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:72:9 Unresolved reference 'AppCompatActivity'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:72:15 Unresolved reference 'onCreate'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:73:27 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:74:79 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Activity' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:77:13 Unresolved reference 'registerForActivityResult'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:77:86 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:78:21 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:86:33 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:95:33 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:107:31 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:114:31 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:125:30 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:137:31 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:155:29 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:167:33 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:179:29 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:191:31 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:202:38 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:214:9 Unresolved reference 'setContentView'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:219:33 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:229:25 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:241:48 Unresolved reference 'resources'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:263:47 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:275:47 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:342:9 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:343:75 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:375:9 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:376:74 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:384:44 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:393:37 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:409:35 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:416:40 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:423:36 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:431:36 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:457:18 Unresolved reference 'appcompat'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:460:44 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:460:52 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:461:17 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:463:48 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:476:24 Unresolved reference 'dismiss'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:478:44 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:478:52 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:478:64 Unresolved reference 'dismiss'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:482:5 'onResume' overrides nothing.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:483:9 Unresolved reference 'AppCompatActivity'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:483:15 Unresolved reference 'onResume'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:487:5 'onPause' overrides nothing.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:489:9 Unresolved reference 'AppCompatActivity'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:489:15 Unresolved reference 'onPause'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:495:47 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:506:24 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+FAILURE: Build failed with an exception.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:137:31 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:155:29 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:167:33 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:179:29 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:191:31 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:202:38 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:214:9 Unresolved reference 'setContentView'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:219:33 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:229:25 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:241:48 Unresolved reference 'resources'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:263:47 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:275:47 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:342:9 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+val LifecycleOwner.lifecycleScope: LifecycleCoroutineScope
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:343:75 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:375:9 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+val LifecycleOwner.lifecycleScope: LifecycleCoroutineScope
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:376:74 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:384:44 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:393:37 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:409:35 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:416:40 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:423:36 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:431:36 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context!' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:457:18 Unresolved reference 'appcompat'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:460:44 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:460:52 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:461:17 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+val LifecycleOwner.lifecycleScope: LifecycleCoroutineScope
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:463:48 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:476:24 Unresolved reference 'dismiss'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:478:44 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:478:52 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:478:64 Unresolved reference 'dismiss'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:482:5 'onResume' overrides nothing.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:483:9 Unresolved reference 'AppCompatActivity'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:483:15 Unresolved reference 'onResume'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:487:5 'onPause' overrides nothing.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:489:9 Unresolved reference 'AppCompatActivity'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:489:15 Unresolved reference 'onPause'.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:495:47 Argument type mismatch: actual type is 'ManualStopsActivity', but 'Context' was expected.
+e: file:///home/runner/work/NashikBusAlert/NashikBusAlert/app/src/main/java/org/cue/nashikbus/ManualStopsActivity.kt:506:24 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+val LifecycleOwner.lifecycleScope: LifecycleCoroutineScope
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797636784931.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 23s
+26 actionable tasks: 26 executed
+gradle_exit=1
