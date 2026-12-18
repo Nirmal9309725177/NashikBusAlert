@@ -60,22 +60,34 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
+        id: build
         run: |
           chmod +x ./gradlew
           set +e
           ./gradlew assembleDebug --no-daemon > build-output.txt 2>&1
           CODE=$?
-          echo "gradle_exit=$CODE" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -E '^e: |error:|Unresolved reference|Caused by:|FAILURE:' build-output.txt | head -80 >> "$GITHUB_STEP_SUMMARY" || true
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo '--- tail ---' >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -50 build-output.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^e: |error:|Unresolved reference|Caused by:|FAILURE:' build-output.txt | head -80 > compiler-errors.txt || true
+          tail -60 build-output.txt >> compiler-errors.txt
+          echo "gradle_exit=$CODE" >> compiler-errors.txt
+          echo "Gradle exit code: $CODE"
+          cat compiler-errors.txt
           exit $CODE
 
+      - name: Publish compile diagnostics
+        if: always()
+        run: |
+          git config user.name "NashikBusAlert diagnostics bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f compiler-errors.txt
+          if git diff --cached --quiet; then
+            echo "No diagnostics change."
+          else
+            git commit -m "chore: publish compiler diagnostics [skip ci]"
+            git push
+          fi
+
       - name: Upload APK artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: NashikBusAlert-debug
@@ -83,6 +95,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish APK as public release asset
+        if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: debug-latest
