@@ -404,10 +404,11 @@ class ManualStopsActivity : AppCompatActivity() {
             val displayMarathi = entry.nameMr.ifBlank { entry.name }
             val routesText = if (entry.routes.isEmpty()) "No routes" else entry.routes.joinToString(", ")
             val accuracyText = entry.accuracyMeters?.let { "±${it.roundToInt()} m" } ?: "accuracy unknown"
+            val latLabel = String.format(Locale.US, "%.4f", entry.lat)
+            val lonLabel = String.format(Locale.US, "%.4f", entry.lon)
             card.addView(TextView(this).apply {
                 text = "${entry.name}\n$displayMarathi\nRoutes: $routesText\n" +
-                    "Coordinates: ${String.format(Locale.US, "%.4f", entry.lat)}, " +
-                    "${String.format(Locale.US, "%.4f", entry.lon)} ($accuracyText)"
+                    "Coordinates: $latLabel, $lonLabel ($accuracyText)"
                 contentDescription = text.toString()
                 textSize = 15f
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
@@ -516,7 +517,7 @@ class ManualStopsActivity : AppCompatActivity() {
         if (locationUpdatesActive) {
             try {
                 fusedLocationClient.removeLocationUpdates(locationCallback)
-            } catch (_: SecurityException) {
+            } catch (ignored: SecurityException) {
             }
             locationUpdatesActive = false
         }
